@@ -40,13 +40,9 @@ python -m venv venv
 ```
 
 #### Activate Virtual Environment
-- **Windows (PowerShell)**:
-  ```powershell
-  .\venv\Scripts\Activate.ps1
-  ```
 - **Windows (CMD)**:
   ```cmd
-  .\venv\Scripts\activate.bat
+  .\venv\Scripts\activate
   ```
 - **Linux / Mac**:
   ```bash
@@ -58,7 +54,7 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-### 4. Capture Dataset (Optional)
+### 4. Capture Dataset
 ```bash
 python capture.py
 ```
