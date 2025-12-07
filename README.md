@@ -5,13 +5,13 @@ This project implements real-time sign language recognition using **MediaPipe** 
 ---
 
 ## Project Structure
-
+```
 SignSpeak/
 │
 ├─ dataset/ # Gesture recordings (ignored by Git)
-│ ├─ hello/
-│ ├─ thankyou/
-│ └─ iloveyou/
+│   ├─ hello/
+│   ├─ thankyou/
+│   └─ iloveyou/
 │
 ├─ models/ # Trained models (ignored by Git)
 │
@@ -22,78 +22,97 @@ SignSpeak/
 ├─ test.py # Real-time gesture recognition
 ├─ requirements.txt # Python dependencies
 └─ README.md
-
-yaml
-Copy code
+```
 
 ---
 
 ## Setup & Initialization
 
-1. **Clone repository**
+### 1. Clone the Repository
 ```bash
 git clone <your-repo-url>
 cd SignSpeak
-Create Python virtual environment
+```
 
-bash
-Copy code
+### 2. Create Python Virtual Environment
+```bash
 python -m venv venv
-Activate virtual environment
+```
 
-Windows (PowerShell)
+#### Activate Virtual Environment
+- **Windows (PowerShell)**:
+  ```powershell
+  .\venv\Scripts\Activate.ps1
+  ```
+- **Windows (CMD)**:
+  ```cmd
+  .\venv\Scripts\activate.bat
+  ```
+- **Linux / Mac**:
+  ```bash
+  source venv/bin/activate
+  ```
 
-powershell
-Copy code
-.\venv\Scripts\Activate.ps1
-Windows (CMD)
-
-cmd
-Copy code
-.\venv\Scripts\activate.bat
-Linux / Mac
-
-bash
-Copy code
-source venv/bin/activate
-Install dependencies
-
-bash
-Copy code
+### 3. Install Dependencies
+```bash
 pip install -r requirements.txt
-Capture dataset (optional)
+```
 
-bash
-Copy code
+### 4. Capture Dataset (Optional)
+```bash
 python capture.py
-Use keyboard controls: space to record, q to quit, w to reset.
+```
+- **Keyboard Controls**:
+  - `Space`: Record
+  - `Q`: Quit
+  - `W`: Reset
 
-Train model
-
-bash
-Copy code
+### 5. Train the Model
+```bash
 python train.py
-Trained model will be saved in models/sign_model.h5.
+```
+- The trained model will be saved in `models/sign_model.h5`.
 
-Test real-time recognition
-
-bash
-Copy code
+### 6. Test Real-Time Recognition
+```bash
 python test.py
-Use webcam to perform gestures.
+```
+- **Controls**:
+  - `Q`: Quit
+  - `R`: Reset sequence
 
-Controls: q to quit, r to reset sequence.
+---
 
-Notes
-Ensure single-hand visibility for accurate predictions.
+## Notes
+- Ensure single-hand visibility for accurate predictions.
+- The `dataset` folder and `models` are excluded from Git to reduce repository size.
+- Adjust `FRAMES_PER_GESTURE` in `train.py` and `test.py` if needed.
 
-Dataset folder and models are excluded from Git to reduce repository size.
+---
 
-Adjust FRAMES_PER_GESTURE in train.py and test.py if needed.
+## Contributing
 
-vbnet
-Copy code
+### Adding New Gestures
+1. **Create a New Folder**:
+   - Inside the `dataset/` directory, create a folder with the name of the new gesture (e.g., `wave/`).
 
-This README gives a **step-by-step initialization guide**, covering virtual environment, dependencies, dataset, training, and testing.  
+2. **Record Gesture Data**:
+   - Run the `capture.py` script:
+     ```bash
+     python capture.py
+     ```
+   - Save recordings in the newly created folder.
 
-Do you want me to also **add a section for contributing / adding new gestures**?
+3. **Update Training Script**:
+   - Modify `train.py` to include the new gesture in the dataset loading logic.
+
+4. **Retrain the Model**:
+   - Run the training script:
+     ```bash
+     python train.py
+     ```
+
+5. **Test the New Gesture**:
+   - Use the `test.py` script to verify real-time recognition.
+
+---
